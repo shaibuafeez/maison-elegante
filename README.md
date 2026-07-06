@@ -1,83 +1,100 @@
-# 🌌 A Cosmic Birthday — for her
+# 💗 A Love-Shaped Birthday — for Ariella
 
-A self-contained, single-file birthday website. Deep night-sky starfield, drifting
-constellations, shooting stars, a live countdown to her birthday, a heartfelt
-animated letter, a "memory lane" timeline of her year, and a make-a-wish candle
-that unlocks a surprise message with confetti.
+A self-contained, single-file birthday website. Light and playful: a blush-pink
+world full of floating hearts, drifting balloons, a big beating gradient heart,
+glassy cards, tap-to-pop heart bursts, a live countdown, a heartfelt letter, a
+"memory lane" of her year, a "reasons I'm crazy about you" grid, and a
+make-a-wish heart that bursts into confetti.
 
-No build step, no dependencies. Just open `index.html`.
+No build step, no dependencies, no internet needed — the fonts are embedded.
+Just open `index.html`.
 
 ---
 
 ## 1. Make it hers (2 minutes)
 
-Open `index.html` and find the **`CONFIG`** block near the bottom (in the
+Open `index.html` and find the **`CONFIG`** block near the bottom (inside the
 `<script>` tag). Change these:
 
 | Field | What it is |
 |---|---|
-| `name` | Her name — shown on the opening gate and the giant hero title |
-| `birthday` | Her birthday this year as `YYYY-MM-DD` — powers the live countdown. On the day itself the site auto-switches to a celebration. |
-| `heroSubtitle` | The romantic one-liner under her name |
-| `wishMessage` | The surprise revealed after she blows out the candle |
+| `name` | Her name — on the gate and the giant gradient hero title *(set to Ariella)* |
+| `birthday` | `YYYY-MM-DD` — powers the live countdown *(set to 2026-07-07)*. On the day, the site auto-switches to a celebration with a heart burst. |
+| `heroSubtitle` | The one-liner under her name |
+| `reasons` | The playful "reasons I'm crazy about you" cards |
+| `wishMessage` | The surprise revealed after she taps the wish heart |
 | `footerText` | Your sign-off |
 | `memories` | Her year in moments (see below) |
 
 You can also edit the letter directly in the HTML — look for
-`<section id="letter">` and rewrite the paragraphs in your own words. Make it
-personal; that's what makes it hers.
+`<section id="letter">` and rewrite it in your own words. That's what makes it
+unmistakably *yours*.
 
 ---
 
-## 2. Memory lane — adding her videos & photos
+## 2. Memory lane — adding her videos (her TikToks)
 
-The "Look how far you've come" timeline is built to hold **her own videos**
-(the TikToks she made this year work beautifully here — it literally shows her
-growing over the year).
+The "Look how far you've come" timeline is built to hold **her own videos** —
+her TikToks from this past year are perfect here; played in order they literally
+show her growing.
 
-**How to add them:**
+**Add them:**
 
 1. Put the video/photo files inside the `assets/` folder next to `index.html`.
-2. In the `CONFIG.memories` list, point each moment at its file:
+2. In `CONFIG.memories`, point each moment at its file:
 
 ```js
 memories: [
   { date: "Last Summer", title: "Where it began to bloom",
     caption: "The version of you a year ago…", video: "assets/summer.mp4" },
 
-  { date: "Winter", title: "Cozy chaos & big dreams",
+  { date: "Winter", title: "Cozy chaos",
     caption: "That spark that never dims.", image: "assets/winter.jpg" },
 ]
 ```
 
-- Use `video: "assets/clip.mp4"` for a clip, or `image: "assets/photo.jpg"` for a photo.
-- Leave both `""` and it shows a gentle placeholder card.
-- Portrait (9:16) TikTok-style clips fit the layout perfectly.
+- `video: "assets/clip.mp4"` for a clip, `image: "assets/photo.jpg"` for a photo.
+- Leave both `""` to show a gentle placeholder card.
+- Portrait (9:16) TikTok clips fit the layout perfectly.
 
-> **On downloading her TikToks:** I couldn't pull them automatically — that
-> needs access to her account/handle and TikTok doesn't allow scraping. The
-> easy way: in the TikTok app, open each video → **Share → Save video**, then
-> drop the files into `assets/`. That's it.
+> **Why I couldn't auto-download them from `@ririinweb3`:** the secure sandbox I
+> run in blocks all access to TikTok's servers (the network proxy returns 403),
+> so no download tool can reach them from here. Two easy ways to get them:
+>
+> **Option A — phone (no tech):** in the TikTok app, open each video →
+> **Share → Save video**, then drop the files into `assets/`.
+>
+> **Option B — one command on your own computer** (TikTok isn't blocked there):
+>
+> ```bash
+> pip install yt-dlp
+> cd birthday-website
+> yt-dlp "https://www.tiktok.com/@ririinweb3" -o "assets/%(upload_date)s_%(id)s.%(ext)s"
+> ```
+>
+> Then list the downloaded filenames under `CONFIG.memories`. Send them to me
+> (push them to the repo) and I'll wire them into the timeline for you.
 
 ---
 
 ## 3. Share it with her
 
-Any of these work (all free):
+All free:
 
 - **Just send the file** — zip the folder and AirDrop/message it; she opens `index.html`.
-- **GitHub Pages** — push this folder to a repo, enable Pages, share the link.
-- **Netlify / Vercel** — drag-and-drop the folder onto their dashboard for an instant URL.
+- **GitHub Pages** — push this folder, enable Pages, share the link.
+- **Netlify / Vercel** — drag-and-drop the folder for an instant URL.
 
 ---
 
 ## Little touches built in
-- ✨ Live twinkling starfield with parallax + shooting stars
-- 💌 Scroll-revealed love letter
+- 💗 Floating-heart ambient field + drifting balloons
+- ✨ Tap anywhere → little hearts pop and float
 - ⏳ Live countdown that becomes a celebration on the day
-- 🕯️ Make-a-wish candle — tap it, or actually blow into your mic (with permission) to put it out
-- 🎉 Confetti on the surprise
+- 💌 Scroll-revealed love letter in a glass card
+- 🎂 Make-a-wish heart — tap it and it bursts into confetti hearts
 - 🎵 Gentle ambient music toggle (bottom-right)
-- 📱 Fully responsive + respects reduced-motion preferences
+- 🖱️ A heart that follows the cursor (desktop)
+- 📱 Fully responsive + respects reduced-motion
 
 Made with love. 🤍
