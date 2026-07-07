@@ -35,6 +35,7 @@
   --champagne:#D4AF7A;
   --rose:#E4A791;
   --aged:#8C6F4E;
+  --aged-text:#A68B63;
   --hairline:rgba(140,111,78,.3);
   --display:'Fraunces', Georgia, serif;
   --body:'Nunito', ui-sans-serif, system-ui, sans-serif;
@@ -45,7 +46,7 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.gated{overflow:hidden}
 body{
   font-family:var(--body);
@@ -103,8 +104,9 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
   transition:transform .7s var(--doors) .25s}
 #gate .door.l{left:0}
 #gate .door.r{right:0}
-#gate .door.r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;
-  background:linear-gradient(180deg,transparent,var(--aged) 30%,var(--champagne) 50%,var(--aged) 70%,transparent);opacity:.5}
+#gate .door.r::before{content:"";position:absolute;left:.5vw;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(140,111,78,.9) 18%,rgba(212,175,122,.8) 26%,transparent 34%,
+    transparent 66%,rgba(212,175,122,.8) 74%,rgba(140,111,78,.9) 82%,transparent);opacity:.55}
 #gate.open .door.l{transform:translateX(-102%)}
 #gate.open .door.r{transform:translateX(102%)}
 #gate .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -146,7 +148,7 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
   transition:transform .7s var(--ease)}
 .name .ch:first-child i{font-size:1.12em}
 #hero.on .name .ch i{transform:none}
-.name-engrave{position:absolute;inset:0;transform:translate(4px,4px);z-index:0;color:transparent;
+.name-engrave{position:absolute;inset:0;transform:translate(.022em,.022em);z-index:0;color:transparent;
   -webkit-text-stroke:1px rgba(212,175,122,.55);opacity:0;transition:opacity .9s var(--ease)}
 #hero.on.etched .name-engrave{opacity:1}
 .name-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -179,7 +181,7 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
   font-variant-numeric:tabular-nums;font-size:clamp(2.2rem,8vw,4rem);line-height:1;color:var(--ivory)}
 .units.dim .num{opacity:.4}
 .unit .ulbl{font-family:var(--body);font-weight:700;font-size:.56rem;letter-spacing:.32em;
-  text-transform:uppercase;color:var(--aged);margin-top:.7rem;text-indent:.32em}
+  text-transform:uppercase;color:var(--aged-text);margin-top:.7rem;text-indent:.32em}
 .usep{font-family:var(--display);font-variation-settings:'opsz' 144,'wght' 250;
   font-size:clamp(1.6rem,6vw,3rem);color:var(--aged);align-self:flex-start;line-height:1.35}
 #itstoday{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -238,6 +240,10 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
 .vframe video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px}
 .vshade{position:absolute;inset:0;border-radius:18px;pointer-events:none;
   box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+.needs-tap .vshade::after{content:"Tap to play";position:absolute;left:50%;top:12px;transform:translateX(-50%);
+  white-space:nowrap;font:700 .52rem/1 var(--body);letter-spacing:.28em;text-transform:uppercase;text-indent:.28em;
+  color:var(--champagne);background:rgba(15,12,10,.6);border:1px solid rgba(212,175,122,.5);
+  border-radius:100px;padding:11px 14px}
 .schip{position:absolute;right:8px;bottom:8px;min-width:44px;min-height:44px;padding:0 12px;
   display:flex;align-items:center;justify-content:center;
   background:rgba(15,12,10,.55);border:1px solid rgba(212,175,122,.5);border-radius:100px;
@@ -251,7 +257,7 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
   text-transform:uppercase;color:var(--champagne);text-indent:.34em}
 .plate .cap{font-size:.95rem;color:rgba(242,233,220,.8);margin-top:.45rem;line-height:1.6}
 .plate .dt{font-family:var(--body);font-weight:700;font-size:.56rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--aged);margin-top:.6rem;text-indent:.3em;
+  text-transform:uppercase;color:var(--aged-text);margin-top:.6rem;text-indent:.3em;
   opacity:0;transition:opacity .7s var(--ease) .5s}
 .rv.in .plate .dt,.plate .dt.in{opacity:1}
 
@@ -269,7 +275,7 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
 .row.lit .stamp{transition:transform .25s var(--overshoot);transform:scale(1)}
 .row .stamp{fill:var(--rose)}
 .row .aside{display:block;font-family:var(--body);font-weight:700;font-size:.56rem;
-  letter-spacing:.3em;text-transform:uppercase;color:var(--aged);margin-top:.55rem;text-indent:.3em}
+  letter-spacing:.3em;text-transform:uppercase;color:var(--aged-text);margin-top:.55rem;text-indent:.3em}
 
 /* ============================ No. 06 — Make a Wish ============================ */
 #wish{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -287,7 +293,7 @@ section{position:relative;padding:16vh 6vw;max-width:1060px;margin:0 auto;contai
 #wishHeart .out{fill:none;stroke:var(--champagne);stroke-width:.6}
 #wishHint{margin-top:.6rem;min-height:1.2em;transition:opacity .4s var(--ease)}
 #wishWhisper{font-family:var(--body);font-weight:700;font-size:.58rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--aged);text-indent:.3em;margin-top:1rem;min-height:1.5em}
+  text-transform:uppercase;color:var(--aged-text);text-indent:.3em;margin-top:1rem;min-height:1.5em}
 #wishC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #wish.assembled #wishC{pointer-events:auto;cursor:pointer}
 .wish-lines{position:relative;margin-top:1.4rem;opacity:0;transform:translateY(14px);
@@ -323,10 +329,11 @@ footer .stamp11{width:52px;height:52px;margin:2rem auto 0;border:1px solid var(-
 /* ============================ RESPONSIVE ============================ */
 @media(max-width:720px){
   section{padding:14vh 7vw}
-  .spine{left:24px}
+  .spine{left:calc(7vw + 4px)}
+  .name-engrave{-webkit-text-stroke-width:.75px}
   .entry{display:flex;flex-direction:column;align-items:center}
   .entry .piece,.entry.alt .piece{padding:0;justify-self:center}
-  .entry .gem{left:24px;top:3rem}
+  .entry .gem{left:calc(7vw + 4px);top:3rem}
   .chapter::before,.chapter::after{left:4%;right:4%}
   .row{grid-template-columns:58px 1fr;gap:1rem}
   .row .rn{font-size:1.9rem}
@@ -386,6 +393,7 @@ footer .stamp11{width:52px;height:52px;margin:2rem auto 0;border:1px solid var(-
     </div>
     <span class="lbl edition">Édition Unique — 07.07</span>
     <button id="gateHint" class="lbl" type="button">Press and hold to open</button>
+    <noscript><span class="lbl" style="color:var(--ivory);letter-spacing:.2em">This gift needs JavaScript — please open it in Safari or Chrome.</span></noscript>
   </div>
 </div>
 
@@ -657,7 +665,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) LOOP
 (function(){
   const gate = $('gate'), seal = $('seal'), dial = $('dial'), glow = $('sealGlow'), hint = $('gateHint');
   const CIRC = 364.4, HOLD = 900;
-  let p = 0, holding = false, auto = false, opened = false, last = 0, downAt = 0;
+  let p = 0, holding = false, auto = false, opened = false, last = 0, downAt = 0, pid = null;
 
   function frame(t){
     if (opened){ LOOP.remove(frame); return; }
@@ -670,13 +678,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) LOOP
     if (p >= 1) open();
     if (p <= 0 && !holding && !auto){ last = 0; LOOP.remove(frame); }
   }
-  function begin(){ if (opened) return; holding = true; downAt = performance.now(); last = 0; LOOP.add(frame); }
-  function end(){
-    if (opened || !holding) return;
-    holding = false;
+  function begin(e){ if (opened) return; holding = true; pid = e.pointerId; downAt = performance.now(); last = 0; LOOP.add(frame); }
+  function end(e){
+    if (opened || !holding || (pid !== null && e.pointerId !== pid)) return;
+    holding = false; pid = null;
     if (performance.now() - downAt < 250 && p < 1){ auto = true; }   // gentle tap fallback
   }
-  seal.addEventListener('pointerdown', e => { e.preventDefault(); begin(); });
+  seal.addEventListener('pointerdown', e => { e.preventDefault(); begin(e); });
   addEventListener('pointerup', end);
   addEventListener('pointercancel', end);
   seal.addEventListener('keydown', e => {
@@ -790,7 +798,11 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) LOOP
     vids.forEach(v => {
       const entry = v.closest('.entry');
       if (v === best){
-        if (v.paused){ v.play().catch(() => {}); pulseChip(v); }
+        if (v.paused){
+          v.play().then(() => entry.classList.remove('needs-tap'))
+            .catch(() => entry.classList.add('needs-tap'));   // Low Power Mode blocks autoplay
+          pulseChip(v);
+        }
         entry.classList.add('playing');
       } else {
         if (!v.paused) v.pause();
@@ -798,7 +810,14 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) LOOP
       }
     });
   }, { threshold:[0, .25, .6, .8, 1] });
-  vids.forEach(v => vio.observe(v));
+  vids.forEach(v => {
+    vio.observe(v);
+    v.addEventListener('click', () => {            // tap the vitrine = play (works in Low Power Mode)
+      const entry = v.closest('.entry');
+      if (v.paused) v.play().catch(() => {});
+      entry.classList.remove('needs-tap');
+    });
+  });
 
   function pulseChip(v){
     const chip = v.parentElement.querySelector('.schip');
@@ -828,6 +847,11 @@ let sampleWord = () => {};   // assigned below; called at gate-open
   const N = reduce ? 250 : 620, LERP = reduce ? .14 : .08;
   const COLS = ['#D4AF7A', '#E4A791', '#F5E6C8', '#C9A06A'];
   let pts = [], parts = [], state = 'idle', p = 0, holding = false, last = 0, burstAt = 0, dissolveAt = 0;
+  let wishVis = true, parked = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    wishVis = e.isIntersecting;
+    if (wishVis && parked){ parked = false; last = 0; LOOP.add(frame); }
+  }), { threshold:0 }).observe(wish);
 
   function sizeC(){ c.width = c.offsetWidth * dpr; c.height = c.offsetHeight * dpr; }
   sizeC(); addEventListener('resize', () => { sizeC(); });
@@ -846,7 +870,7 @@ let sampleWord = () => {};   // assigned below; called at gate-open
       ox.fillStyle = '#fff';
       ox.fillText(CONFIG.petName, fs * .25, fs * 1.05);
       const data = ox.getImageData(0, 0, off.width, off.height).data;
-      let step = Math.max(3, Math.round(4 * dpr)), found = [];
+      let step = Math.max(2, Math.round(fs / 64)), found = [];   // seed by glyph size; loop below coarsens to budget
       do {
         found = [];
         for (let y = 0; y < off.height; y += step)
@@ -893,6 +917,7 @@ let sampleWord = () => {};   // assigned below; called at gate-open
     }
 
     /* particle phases */
+    if (!wishVis){ parked = true; LOOP.remove(frame); return; }   // don't burn frames off-screen
     x.clearRect(0, 0, c.width, c.height);
     const cx0 = c.width / 2, cy0 = c.height * .44;
     let settled = 0;
@@ -918,7 +943,7 @@ let sampleWord = () => {};   // assigned below; called at gate-open
       x.globalAlpha = Math.max(0, Math.min(1, q.a * tw));
       x.fillStyle = q.col;
       if (q.heart){ x.scale(q.s * .32 * q.k, q.s * .32 * q.k); x.translate(-16, -14.5); x.fill(HEART); }
-      else if (settling){ const g = Math.max(q.h * q.k, 2.2 * dpr); x.fillRect(-g / 2, -g / 2, g, g); }
+      else if (settling){ const g = Math.max(q.h * q.k, 2.6 * dpr); x.fillRect(-g / 2, -g / 2, g, g); }
       else x.fillRect(-q.w * q.k / 2, -q.h * q.k / 2, q.w * q.k, q.h * q.k);
       x.restore();
     }
@@ -936,6 +961,7 @@ let sampleWord = () => {};   // assigned below; called at gate-open
   function burst(t){
     state = 'explode'; burstAt = t;
     wish.classList.add('bursting');
+    heart.setAttribute('tabindex', '-1');
     whisper.textContent = '';
     const r = heart.getBoundingClientRect(), w = wish.getBoundingClientRect();
     const hx = (r.left - w.left + r.width / 2) * dpr, hy = (r.top - w.top + r.height / 2) * dpr;
@@ -961,16 +987,21 @@ let sampleWord = () => {};   // assigned below; called at gate-open
     return out;
   }
 
-  function begin(){ if (state !== 'idle' && state !== 'filling' && state !== 'draining') return;
-    holding = true; last = 0; hint.style.opacity = '0'; LOOP.add(frame); }
-  function end(){ holding = false; }
-  heart.addEventListener('pointerdown', e => { e.preventDefault(); begin(); });
+  let wpid = null;
+  function begin(e){ if (state !== 'idle' && state !== 'filling' && state !== 'draining') return;
+    holding = true; wpid = e && e.pointerId != null ? e.pointerId : null;
+    last = 0; hint.style.opacity = '0'; LOOP.add(frame); }
+  function end(e){
+    if (e && e.pointerId != null && wpid !== null && e.pointerId !== wpid) return;
+    holding = false; wpid = null;
+  }
+  heart.addEventListener('pointerdown', e => { e.preventDefault(); begin(e); });
   addEventListener('pointerup', end);
   addEventListener('pointercancel', end);
   heart.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && !e.repeat){ e.preventDefault(); begin(); }
   });
-  heart.addEventListener('keyup', end);
+  heart.addEventListener('keyup', () => { holding = false; });
 
   c.addEventListener('click', () => {
     if (state !== 'hold') return;
